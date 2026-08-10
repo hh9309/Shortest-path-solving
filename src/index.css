@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+/* Smooth node element CSS transitions */
+.node-element {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.node-element-circle {
+  transition: fill 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+              stroke 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+              stroke-width 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+              r 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Pulsing aura ring for shortest path nodes */
+.path-node-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-ring 2s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.35;
+    stroke-width: 1.5;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.85;
+    stroke-width: 2.5;
+  }
+}
+
+/* Custom elegant scrollbar styling for a high-quality visual feel */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+

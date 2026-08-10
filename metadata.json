@@ -1,0 +1,6 @@
+{
+  "name": "Shortest Path Visualizer",
+  "description": "An interactive, elegant shortest path visualizer with live state tracking, Dijkstra, Bellman-Ford, SPFA, A*, Floyd-Warshall, AI insights, and Python twin verification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
