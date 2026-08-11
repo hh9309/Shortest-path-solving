@@ -14,7 +14,7 @@ import {
   generateASteps,
   generateFloydWarshallSteps,
 } from './utils/algorithms';
-import { Network, Sparkles, GraduationCap, FileDown, Trash2, HelpCircle, RefreshCcw } from 'lucide-react';
+import { Network, Sparkles, GraduationCap, FileDown, Trash2, HelpCircle, RefreshCcw, Terminal, X, Code2 } from 'lucide-react';
 
 // Preset Graphs definition
 const PRESETS: PresetGraph[] = [
@@ -92,6 +92,7 @@ export default function App() {
   // Modals state
   const [isKnowledgeOpen, setIsKnowledgeOpen] = useState<boolean>(false);
   const [isReportOpen, setIsReportOpen] = useState<boolean>(false);
+  const [isSidebarDrawerOpen, setIsSidebarDrawerOpen] = useState<boolean>(false);
 
   // Generate steps reactively whenever graph, algorithm or parameters change
   useEffect(() => {
@@ -184,6 +185,15 @@ export default function App() {
 
         {/* Global Toolbar buttons */}
         <div className="flex items-center gap-2">
+          <button
+            onClick={() => setIsSidebarDrawerOpen(!isSidebarDrawerOpen)}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-indigo-200 text-xs font-semibold hover:bg-indigo-50 transition-all text-indigo-700 bg-indigo-50/60 shadow-sm xl:hidden"
+            title="点此展开 Python验证 与 AI智能决策 模块"
+          >
+            <Terminal className="w-3.5 h-3.5 text-indigo-600" />
+            <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+            <span className="font-bold">Python & AI 模块</span>
+          </button>
           <button
             onClick={() => setIsKnowledgeOpen(true)}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold hover:bg-slate-50 transition-all text-slate-700 bg-white shadow-sm"
@@ -295,6 +305,59 @@ export default function App() {
           </div>
         </aside>
       </div>
+
+      {/* Floating FAB for quick access to Python & AI modules on smaller screens */}
+      <button
+        onClick={() => setIsSidebarDrawerOpen(true)}
+        className="fixed bottom-5 right-5 z-40 xl:hidden flex items-center gap-2 bg-gradient-to-r from-indigo-600 via-indigo-700 to-blue-600 text-white px-4 py-3 rounded-full shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all text-xs font-bold border border-indigo-400/30"
+      >
+        <Terminal className="w-4 h-4 text-emerald-300" />
+        <Sparkles className="w-4 h-4 text-amber-300 animate-spin" style={{ animationDuration: '4s' }} />
+        <span>Python & AI 决策</span>
+      </button>
+
+      {/* Slide-over Drawer for Python & AI Modules on non-XL screens */}
+      {isSidebarDrawerOpen && (
+        <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/50 backdrop-blur-xs xl:hidden animate-in fade-in duration-200">
+          <div 
+            className="fixed inset-0" 
+            onClick={() => setIsSidebarDrawerOpen(false)}
+          />
+          <div className="relative w-full max-w-[380px] sm:max-w-[420px] bg-slate-100 h-full shadow-2xl p-3 flex flex-col gap-3 overflow-y-auto scrollbar-thin z-10 border-l border-slate-200">
+            <div className="flex items-center justify-between bg-white px-3 py-2.5 rounded-lg border border-slate-200 shadow-xs shrink-0">
+              <div className="flex items-center gap-2">
+                <Code2 className="w-4 h-4 text-indigo-600" />
+                <span className="text-xs font-bold text-slate-800">Python 验证与 AI 智能决策</span>
+              </div>
+              <button
+                onClick={() => setIsSidebarDrawerOpen(false)}
+                className="p-1 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-md transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="h-[480px] shrink-0">
+              <PythonVerifierPanel
+                nodes={nodes}
+                edges={edges}
+                sourceId={sourceId}
+                targetId={targetId}
+              />
+            </div>
+            <div className="h-[580px] shrink-0">
+              <AIInsightPanel
+                nodes={nodes}
+                edges={edges}
+                sourceId={sourceId}
+                targetId={targetId}
+                algorithm={algorithm}
+                exportReport={handleExportReport}
+              />
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Slide-over Pedagogy Knowledge modal Drawer */}
       <KnowledgeGuide
